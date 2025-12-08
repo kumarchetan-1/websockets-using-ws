@@ -1,22 +1,37 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-function App(){
+
+function useSocket() {
   const [socketIns, setSocket] = useState<null | WebSocket>(null)
-  const [ messages, setMessages] =  useState([])
-  // const [latestMessage, setLatestMessage] = useState("")
 
   useEffect(()=>{
-     const socket = new WebSocket("ws://localhost:8080")
-     socket.onopen = () => {
-      console.log("WS connected");
-      setSocket(socket)
-     }
+  const socket = new WebSocket("ws://localhost:8080")
+  socket.onopen = () => {
+   console.log("WS connected");
+   setSocket(socket)
+  }
 
+  return ()=>{
+    socket.close()
+   }
+  }, [])
+
+  return socketIns
+}
+
+function App(){
+  const socket = useSocket()
+  const [ message, setMessage] =  useState("")
+  const [latestMessage, setLatestMessage] = useState<string[]>([])
+
+  useEffect(()=>{
      socket.onmessage = (msg) => {
       console.log("Received message : ", msg.data );
-      setMessages(m => [...m, msg.data])
+      setLatestMessage(m => [...m, msg.data])
      }
+
+
   }, [])
 
   if (!socketIns) {
@@ -24,9 +39,24 @@ function App(){
   }
 
   return <>
-  {messages.map((msg, i)=>{
-   return <div key={i}>{msg}</div>
-  })}
+  <input type="text" name="msg" id="msg" value={message}
+   onChange={(e)=>{
+    setMessage(e.target.value)
+   }}
+  />
+  <button disabled={!message.trim()} onClick={()=>{
+    if (socketIns && message.trim()) {
+      socketIns.send(message)
+      setMessage("") // Clear after sending
+    }
+  }}>Send Message</button>
+
+<div>
+  {latestMessage.map((msg, i) => (
+    <div key={i}>{msg}</div>
+  ))}
+  {/* <div ref={bottomRef} /> */}
+</div>
   </>
 }
 
