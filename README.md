@@ -2,10 +2,12 @@
 A complete explanation of WebSockets, their origin story, frontend & backend concepts, how real‑time systems evolved, and key interview questions.
 
 Inspired by projects like:  
+- [Lecture Notes](https://projects.100xdevs.com/tracks/ABEC/ABEC-1)
 - [Backpack](https://github.com/coral-xyz/backpack)  
 - [Dub.sh](https://github.com/dubinc/dub)  
 - [Gather Town](https://www.gather.town/)  
 - [Keerat’s Chat App](https://github.com/hkirat/real-time-chat/blob/master/src/index.ts)
+
 
 ---
 
@@ -266,14 +268,6 @@ This overloads servers unnecessarily — similar to a DDoS.
 1 connection per user → persistent → zero repeated requests.  
 Efficient, fast, real time.
 
----
-
-[Bagpack](https://github.com/coral-xyz/backpack)
-[Dub.sh](https://github.com/dubinc/dub)
-[Gather town](https://www.gather.town/)
-[Keerat chat app](https://github.com/hkirat/real-time-chat/blob/master/src/index.ts)
-
-### DDOS(Distributed denial of service) and Polling(multiple req from same client)
 
 ---
 
